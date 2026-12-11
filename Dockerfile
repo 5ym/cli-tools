@@ -8,6 +8,8 @@ FROM public.ecr.aws/aws-cli/aws-cli:2.43.7
 
 # 公式のイメージは ENTRYPOINT が aws。t.ps1 は aws 以外 (シェルなど) も動かすので外す
 ENTRYPOINT []
+# root にしない。uid は passwd に無い番号でよい (HOME は t.ps1 が渡す。Windows のファイルは uid によらず書ける)
+USER 1000:1000
 # HOME はリポジトリの .home/ (t.ps1)
 WORKDIR /repo
 CMD ["bash"]
